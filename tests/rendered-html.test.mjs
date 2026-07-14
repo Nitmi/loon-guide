@@ -40,6 +40,7 @@ test("server-renders the complete Loon beginner guide", async () => {
   assert.match(html, /hub\.kelee\.one/);
   assert.match(html, /先用起来，再慢慢微调/);
   assert.match(html, /http:\/\/localhost(?::3000)?\/og\.png/);
+  assert.doesNotMatch(html, /type="checkbox"|教程进度|\/5 已完成/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/);
 });
 
@@ -51,7 +52,7 @@ test("ships finished assets without the starter preview", async () => {
   ]);
 
   assert.match(page, /loon-config-diagram\.png/);
-  assert.match(page, /nitmi-loon-guide-progress/);
+  assert.doesNotMatch(page, /localStorage|type="checkbox"|StepCheck/);
   assert.match(layout, /openGraph/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
   assert.doesNotMatch(page + layout, /_sites-preview|codex-preview/);

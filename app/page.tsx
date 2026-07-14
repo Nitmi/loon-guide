@@ -13,55 +13,27 @@ import {
   Link2,
   Maximize2,
   PackagePlus,
-  RefreshCcw,
   Settings2,
   SlidersHorizontal,
   Sparkles,
   X,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 const IMPORT_URL =
   "https://www.nsloon.com/openloon/import?sub=https%3A%2F%2Fgh.123778.xyz%2FNitmi_Rules%2Fmain%2Floon%2FLoon_Nitmi_Full.conf";
 const PLUGIN_MARKET_URL = "https://hub.kelee.one";
-const STORAGE_KEY = "nitmi-loon-guide-progress";
 
 const steps = [
-  { id: "import", title: "导入基础配置", short: "配置" },
-  { id: "settings", title: "完成必要设置", short: "设置" },
-  { id: "nodes", title: "导入机场节点", short: "节点" },
-  { id: "plugins", title: "按需安装插件", short: "插件" },
-  { id: "tune", title: "开始使用与微调", short: "完成" },
+  { id: "import", title: "导入基础配置" },
+  { id: "settings", title: "完成必要设置" },
+  { id: "nodes", title: "导入机场节点" },
+  { id: "plugins", title: "按需安装插件" },
+  { id: "tune", title: "开始使用与微调" },
 ];
 
 export default function Home() {
-  const [completed, setCompleted] = useState<boolean[]>(() =>
-    steps.map(() => false),
-  );
-  const [hydrated, setHydrated] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved) as unknown;
-        if (Array.isArray(parsed)) {
-          setCompleted(steps.map((_, index) => parsed[index] === true));
-        }
-      }
-    } catch {
-      window.localStorage.removeItem(STORAGE_KEY);
-    } finally {
-      setHydrated(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (hydrated) {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
-    }
-  }, [completed, hydrated]);
 
   useEffect(() => {
     if (!previewOpen) return;
@@ -78,29 +50,8 @@ export default function Home() {
     };
   }, [previewOpen]);
 
-  const completedCount = completed.filter(Boolean).length;
-  const progress = useMemo(
-    () => Math.round((completedCount / steps.length) * 100),
-    [completedCount],
-  );
-
-  const toggleStep = (index: number) => {
-    setCompleted((current) =>
-      current.map((value, itemIndex) =>
-        itemIndex === index ? !value : value,
-      ),
-    );
-  };
-
-  const scrollToNextStep = () => {
-    const nextIndex = completed.findIndex((item) => !item);
-    const target = steps[nextIndex === -1 ? steps.length - 1 : nextIndex];
-    document.getElementById(target.id)?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const resetProgress = () => {
-    setCompleted(steps.map(() => false));
-    document.getElementById("top")?.scrollIntoView({ behavior: "smooth" });
+  const scrollToFirstStep = () => {
+    document.getElementById("import")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -112,12 +63,7 @@ export default function Home() {
           </span>
           <span>Nitmi · Loon Guide</span>
         </a>
-        <div className="header-progress" aria-label={`教程进度 ${progress}%`}>
-          <span>{completedCount}/5 已完成</span>
-          <span className="progress-track" aria-hidden="true">
-            <span style={{ width: `${progress}%` }} />
-          </span>
-        </div>
+        <span className="header-summary">5 步 · 约 10–15 分钟</span>
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
@@ -131,7 +77,7 @@ export default function Home() {
             Loon 正常工作，再慢慢调整。
           </p>
           <div className="hero-actions">
-            <button className="button button-primary" onClick={scrollToNextStep}>
+            <button className="button button-primary" onClick={scrollToFirstStep}>
               从第一步开始
               <ArrowDown size={19} aria-hidden="true" />
             </button>
@@ -150,15 +96,9 @@ export default function Home() {
           <p className="route-label">你的上手路线</p>
           <ol>
             {steps.map((step, index) => (
-              <li key={step.id} className={completed[index] ? "is-done" : ""}>
+              <li key={step.id}>
                 <a href={`#${step.id}`}>
-                  <span className="route-number">
-                    {completed[index] ? (
-                      <Check size={16} aria-hidden="true" />
-                    ) : (
-                      index + 1
-                    )}
-                  </span>
+                  <span className="route-number">{index + 1}</span>
                   <span>{step.title}</span>
                   <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
@@ -175,7 +115,7 @@ export default function Home() {
             <strong>开始前：</strong>请先在 iPhone 或 iPad 上安装并打开 Loon。
           </span>
         </div>
-        <span>进度会自动保存在当前设备</span>
+        <span>按顺序完成下面 5 步即可</span>
       </section>
 
       <section className="guide-section section-orange" id="import">
@@ -206,12 +146,6 @@ export default function Home() {
             </a>
             <p className="fine-print">按钮会唤起 Loon 并显示配置导入确认。</p>
           </div>
-
-          <StepCheck
-            checked={completed[0]}
-            label="配置已经成功导入"
-            onChange={() => toggleStep(0)}
-          />
         </div>
       </section>
 
@@ -253,12 +187,6 @@ export default function Home() {
           <p className="source-note">
             设置图由可莉维护，仅作参数参考；不同 Loon 版本的文字位置可能略有差异。
           </p>
-
-          <StepCheck
-            checked={completed[1]}
-            label="必要设置已经逐项确认"
-            onChange={() => toggleStep(1)}
-          />
         </div>
       </section>
 
@@ -300,12 +228,6 @@ export default function Home() {
               </p>
             </div>
           </div>
-
-          <StepCheck
-            checked={completed[2]}
-            label="节点已经导入并可以连通"
-            onChange={() => toggleStep(2)}
-          />
         </div>
       </section>
 
@@ -348,12 +270,6 @@ export default function Home() {
               <ExternalLink size={17} aria-hidden="true" />
             </a>
           </div>
-
-          <StepCheck
-            checked={completed[3]}
-            label="需要的插件已经安装"
-            onChange={() => toggleStep(3)}
-          />
         </div>
       </section>
 
@@ -375,28 +291,13 @@ export default function Home() {
             </div>
           </div>
 
-          <div className={`finish-status ${progress === 100 ? "is-complete" : ""}`}>
+          <div className="finish-status">
             <span className="finish-ring" aria-hidden="true">
-              {progress === 100 ? <Check size={32} /> : `${progress}%`}
+              <Check size={32} />
             </span>
-            <h3>{progress === 100 ? "Loon 已准备就绪" : "还差一点就完成"}</h3>
-            <p>
-              {progress === 100
-                ? "基础设置、节点和插件都已就位，可以开始日常使用。"
-                : `回到上方完成剩余 ${steps.length - completedCount} 个步骤。`}
-            </p>
+            <h3>Loon 已准备就绪</h3>
+            <p>基础设置、节点和插件都已就位，可以开始日常使用。</p>
           </div>
-
-          <StepCheck
-            checked={completed[4]}
-            label="我已完成基础配置并开始使用"
-            onChange={() => toggleStep(4)}
-          />
-
-          <button className="reset-button" onClick={resetProgress}>
-            <RefreshCcw size={16} aria-hidden="true" />
-            重新开始教程
-          </button>
         </div>
       </section>
 
@@ -477,25 +378,5 @@ function StepHeading({
       <h2>{title}</h2>
       <p>{description}</p>
     </div>
-  );
-}
-
-function StepCheck({
-  checked,
-  label,
-  onChange,
-}: {
-  checked: boolean;
-  label: string;
-  onChange: () => void;
-}) {
-  return (
-    <label className={`step-check ${checked ? "is-checked" : ""}`}>
-      <input type="checkbox" checked={checked} onChange={onChange} />
-      <span className="custom-check" aria-hidden="true">
-        {checked && <Check size={17} />}
-      </span>
-      <span>{label}</span>
-    </label>
   );
 }

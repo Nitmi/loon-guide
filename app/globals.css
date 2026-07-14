@@ -94,30 +94,10 @@ a {
   font-weight: 800;
 }
 
-.header-progress {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.header-summary {
   color: var(--muted);
   font-size: 13px;
   white-space: nowrap;
-}
-
-.progress-track {
-  display: block;
-  width: 104px;
-  height: 7px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: #dfe3df;
-}
-
-.progress-track span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--green);
-  transition: width 220ms ease;
 }
 
 .hero {
@@ -195,9 +175,7 @@ a {
 
 .button:focus-visible,
 .diagram-button:focus-visible,
-.icon-button:focus-visible,
-.reset-button:focus-visible,
-.step-check:has(input:focus-visible) {
+.icon-button:focus-visible {
   outline: 3px solid rgba(45, 99, 211, 0.32);
   outline-offset: 3px;
 }
@@ -304,16 +282,6 @@ a {
   color: var(--muted);
   font-family: var(--font-geist-mono), monospace;
   font-size: 12px;
-}
-
-.route-preview li.is-done .route-number {
-  border-color: var(--green);
-  background: var(--green);
-  color: #fff;
-}
-
-.route-preview li.is-done a {
-  color: #6b726e;
 }
 
 .before-you-start {
@@ -447,53 +415,6 @@ a {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.6;
-}
-
-.step-check {
-  display: inline-flex;
-  min-height: 50px;
-  align-items: center;
-  gap: 12px;
-  margin-top: 54px;
-  padding: 10px 16px 10px 12px;
-  border: 1px solid #cfd5d1;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.78);
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 680;
-  transition:
-    border-color 160ms ease,
-    background-color 160ms ease;
-}
-
-.step-check input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-
-.custom-check {
-  display: grid;
-  width: 26px;
-  height: 26px;
-  place-items: center;
-  border: 1px solid #aeb5b1;
-  border-radius: 6px;
-  background: #fff;
-}
-
-.step-check.is-checked {
-  border-color: #7bc6a3;
-  background: #f3fff8;
-  color: #086d47;
-}
-
-.step-check.is-checked .custom-check {
-  border-color: var(--green);
-  background: var(--green);
-  color: #fff;
 }
 
 .diagram-button {
@@ -659,12 +580,6 @@ a {
   line-height: 1.7;
 }
 
-.plugins-layout .step-check {
-  grid-column: 1 / -1;
-  justify-self: start;
-  margin-top: 0;
-}
-
 .finish-section {
   background: var(--ink);
   color: #fff;
@@ -714,18 +629,13 @@ a {
   height: 118px;
   margin: 0 auto 24px;
   place-items: center;
-  border: 2px solid #69726e;
+  border: 2px solid #46d792;
   border-radius: 50%;
-  color: #d7ddd9;
+  background: var(--green);
+  color: #fff;
   font-family: var(--font-geist-mono), monospace;
   font-size: 24px;
   font-weight: 760;
-}
-
-.finish-status.is-complete .finish-ring {
-  border-color: #46d792;
-  background: var(--green);
-  color: #fff;
 }
 
 .finish-status h3 {
@@ -738,32 +648,6 @@ a {
   color: #aeb8b3;
   font-size: 13px;
   line-height: 1.6;
-}
-
-.finish-layout .step-check {
-  margin-top: 0;
-  border-color: #4d5652;
-  background: #232826;
-  color: #fff;
-}
-
-.finish-layout .step-check.is-checked {
-  border-color: #4bbd85;
-  background: #123e2d;
-}
-
-.reset-button {
-  display: inline-flex;
-  width: max-content;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 0;
-  border: 0;
-  border-bottom: 1px solid #69726e;
-  background: transparent;
-  color: #aeb8b3;
-  cursor: pointer;
-  font-size: 12px;
 }
 
 footer {
@@ -913,13 +797,8 @@ footer > a {
     display: none;
   }
 
-  .header-progress {
-    flex: 1;
-    justify-content: flex-end;
-  }
-
-  .progress-track {
-    width: min(34vw, 112px);
+  .header-summary {
+    font-size: 12px;
   }
 
   .hero {
@@ -994,10 +873,6 @@ footer > a {
 
   .action-panel .button,
   .market-panel .button {
-    width: 100%;
-  }
-
-  .step-check {
     width: 100%;
   }
 
