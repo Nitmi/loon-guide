@@ -1,98 +1,75 @@
-# vinext-starter
+# Loon 新手上路
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+面向第一次使用 Loon 的中文入门网站，内容整理自
+[Nitmi_Rules](https://github.com/Nitmi/Nitmi_Rules) README 中的
+“Loon 小白使用教程”。网站用 5 个步骤引导用户完成基础配置、必要设置、
+机场节点导入、插件安装和日常微调。
 
-## Prerequisites
+## 在线访问
 
-- Node.js `>=22.13.0`
+- 正式网站：[loon.douok.de](https://loon.douok.de)
+- Vercel 地址：[loon-guide.vercel.app](https://loon-guide.vercel.app)
+- Sites 备用地址：[nitmi-loon-guide.paulmoody3201.chatgpt.site](https://nitmi-loon-guide.paulmoody3201.chatgpt.site)
 
-## Quick Start
+## 技术栈
+
+- Next.js 16、React 19、TypeScript
+- 原生 CSS 和 Lucide React 图标
+- Vercel 作为主生产环境
+- vinext 和 Cloudflare Workers 用于 Sites 备用构建
+
+网站只提供公开教程内容，不保存用户账号、教程进度或表单数据，也不需要数据库。
+
+## 本地开发
+
+需要 Node.js `>=22.13.0`。
 
 ```bash
 npm install
 npm run dev
-npm run build
 ```
 
-This starter does not use `wrangler.jsonc`.
+常用命令：
 
-## Included Shape
-
-- edit site code under `app/`
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
-
-## Workspace Auth Headers
-
-OpenAI workspace sites can read the current user's email from
-`oai-authenticated-user-email`.
-
-SIWC-authenticated workspace sites may also receive
-`oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty
-`name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by
-`oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
-
-Treat the full name as optional and fall back to email when it is absent:
-
-```tsx
-import { headers } from "next/headers";
-
-export default async function Home() {
-  const requestHeaders = await headers();
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
-
-  const displayName = fullName ?? email;
-  // ...
-}
+```bash
+npm run dev       # 启动 vinext 本地开发服务
+npm run build     # 构建 Sites/vinext 版本
+npm test          # 构建并检查关键教程内容
+npm run lint      # 运行 ESLint
+npx next build    # 验证 Vercel/Next.js 生产构建
 ```
 
-## Optional Dispatch-Owned ChatGPT Sign-In
+## 项目结构
 
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs
-optional or required ChatGPT sign-in:
+```text
+app/
+  layout.tsx      页面元数据和根布局
+  page.tsx        教程页面及交互
+  globals.css     全局样式和响应式布局
+public/
+  loon-config-diagram.png  Loon 设置参考图
+  favicon.png              网站图标
+  og.png                   社交分享图片
+tests/
+  rendered-html.test.mjs   构建结果内容检查
+worker/
+  index.ts                 Sites 备用版本的 Worker 入口
+```
 
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send
-  anonymous visitors through Sign in with ChatGPT.
-- Use `chatGPTSignInPath(returnTo)` and `chatGPTSignOutPath(returnTo)` for
-  browser links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in
-  or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because
-  they depend on per-request identity headers.
+## 内容维护
 
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the
-OAuth cookies, and identity header injection. Do not implement app routes for
-those reserved paths. Routes that do not import and call the helper remain
-anonymous-compatible.
+教程正文主要位于 `app/page.tsx`，样式位于 `app/globals.css`。更新教程时应同步
+检查导入链接、外部插件市场链接和设置参考图，并运行：
 
-SIWC establishes identity only; it does not prove workspace membership. Use the
-Sites hosting platform's access policy controls for workspace-wide restrictions,
-or enforce explicit server-side membership or allowlist checks.
+```bash
+npm test
+npx next build
+```
 
-Use SIWC for account pages, user-specific dashboards, saved records, and write
-actions tied to the current ChatGPT user. Leave public content anonymous.
+## 部署
 
-## Useful Commands
+GitHub 仓库的 `main` 分支已连接 Vercel。推送到 `main` 会自动创建生产部署，
+其他分支和 Pull Request 会生成预览部署。
 
-- `npm run dev`: start local development
-- `npm run build`: verify the vinext build output
-- `npm test`: build the starter and verify its rendered loading skeleton
-- `npm run db:generate`: generate Drizzle migrations after schema changes
-
-## Learn More
-
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+`loon.douok.de` 通过 Cloudflare DNS 以仅 DNS 模式指向 Vercel。ChatGPT Sites
+保留默认域名作为备用版本，不承载正式自定义域名。
