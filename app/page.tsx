@@ -2,11 +2,8 @@
 
 import Image from "next/image";
 import {
-  ArrowDown,
   ArrowUpRight,
-  Check,
   CheckCircle2,
-  CircleHelp,
   CloudDownload,
   ExternalLink,
   ImageIcon,
@@ -15,7 +12,6 @@ import {
   PackagePlus,
   Settings2,
   SlidersHorizontal,
-  Sparkles,
   X,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -23,14 +19,6 @@ import { useEffect, useState } from "react";
 const IMPORT_URL =
   "https://www.nsloon.com/openloon/import?sub=https%3A%2F%2Fgh.123778.xyz%2FNitmi_Rules%2Fmain%2Floon%2FLoon_Nitmi_Full.conf";
 const PLUGIN_MARKET_URL = "https://hub.kelee.one";
-
-const steps = [
-  { id: "import", title: "导入基础配置" },
-  { id: "settings", title: "完成必要设置" },
-  { id: "nodes", title: "导入机场节点" },
-  { id: "plugins", title: "按需安装插件" },
-  { id: "tune", title: "开始使用与微调" },
-];
 
 export default function Home() {
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -50,10 +38,6 @@ export default function Home() {
     };
   }, [previewOpen]);
 
-  const scrollToFirstStep = () => {
-    document.getElementById("import")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <main id="top">
       <header className="site-header">
@@ -67,55 +51,10 @@ export default function Home() {
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <p className="eyebrow">
-            <Sparkles size={16} aria-hidden="true" /> 给第一次使用 Loon 的你
-          </p>
-          <h1 id="hero-title">Loon 新手上路</h1>
-          <p className="hero-lead">
-            不用先搞懂所有名词。跟着 5 个步骤完成基础配置、节点和常用插件，先让
-            Loon 正常工作，再慢慢调整。
-          </p>
-          <div className="hero-actions">
-            <button className="button button-primary" onClick={scrollToFirstStep}>
-              从第一步开始
-              <ArrowDown size={19} aria-hidden="true" />
-            </button>
-            <a className="text-link" href="#route">
-              先看完整路线
-              <ArrowDown size={16} aria-hidden="true" />
-            </a>
-          </div>
-          <div className="time-note">
-            <span className="pulse-dot" aria-hidden="true" />
-            通常 10–15 分钟可以完成
-          </div>
-        </div>
-
-        <div className="route-preview" id="route" aria-label="五步教程路线">
-          <p className="route-label">你的上手路线</p>
-          <ol>
-            {steps.map((step, index) => (
-              <li key={step.id}>
-                <a href={`#${step.id}`}>
-                  <span className="route-number">{index + 1}</span>
-                  <span>{step.title}</span>
-                  <ArrowUpRight size={17} aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="before-you-start" aria-label="开始前准备">
         <div>
-          <CircleHelp size={22} aria-hidden="true" />
-          <span>
-            <strong>开始前：</strong>请先在 iPhone 或 iPad 上安装并打开 Loon。
-          </span>
+          <h1 id="hero-title">Loon 新手上路</h1>
+          <p>5 步完成基础配置</p>
         </div>
-        <span>按顺序完成下面 5 步即可</span>
       </section>
 
       <section className="guide-section section-orange" id="import">
@@ -124,7 +63,6 @@ export default function Home() {
             number="01"
             icon={<CloudDownload size={22} aria-hidden="true" />}
             title="一键导入 Nitmi 配置"
-            description="先用维护好的基础配置搭好框架。请在安装了 Loon 的设备上打开下面的按钮。"
           />
 
           <div className="action-panel">
@@ -144,7 +82,6 @@ export default function Home() {
               一键导入 Nitmi 配置
               <ExternalLink size={17} aria-hidden="true" />
             </a>
-            <p className="fine-print">按钮会唤起 Loon 并显示配置导入确认。</p>
           </div>
         </div>
       </section>
@@ -155,7 +92,6 @@ export default function Home() {
             number="02"
             icon={<Settings2 size={22} aria-hidden="true" />}
             title="照图完成必要设置"
-            description="打开 Loon 的设置页面，按照参考图逐项确认。图片很长，点击可以全屏查看细节。"
           />
 
           <button
@@ -179,13 +115,14 @@ export default function Home() {
                 width={4953}
                 height={8368}
                 sizes="(max-width: 760px) 92vw, 980px"
+                unoptimized
                 alt="Loon 设置页面的完整参考图，标注了通用、主机名、DNS 和高级配置中的推荐选项"
               />
             </span>
           </button>
 
           <p className="source-note">
-            设置图由可莉维护，仅作参数参考；不同 Loon 版本的文字位置可能略有差异。
+            设置图由可莉维护，不同 Loon 版本的文字位置可能略有差异。
           </p>
         </div>
       </section>
@@ -196,7 +133,6 @@ export default function Home() {
             number="03"
             icon={<Link2 size={22} aria-hidden="true" />}
             title="导入机场节点"
-            description="你需要一份可用的机场订阅。优先选择最直接的导入方式，遇到问题再尝试下一种。"
           />
 
           <div className="route-cards">
@@ -237,21 +173,12 @@ export default function Home() {
             <StepHeading
               number="04"
               icon={<PackagePlus size={22} aria-hidden="true" />}
-              title="按需安装常用插件"
-              description="插件不是越多越好。先装你确定需要的功能，使用稳定后再慢慢增加。"
+              title="安装常用插件"
             />
             <div className="plugin-principles">
               <p>
                 <CheckCircle2 size={19} aria-hidden="true" />
-                优先安装自己能说清用途的插件
-              </p>
-              <p>
-                <CheckCircle2 size={19} aria-hidden="true" />
-                一次少装几个，方便排查问题
-              </p>
-              <p>
-                <CheckCircle2 size={19} aria-hidden="true" />
-                不用的插件及时停用或删除
+                只安装明确需要的插件，一次少装几个
               </p>
             </div>
           </div>
@@ -259,7 +186,6 @@ export default function Home() {
           <div className="market-panel">
             <span className="market-kicker">推荐插件市场</span>
             <h3>可莉插件中心</h3>
-            <p>按分类浏览常用插件，进入插件详情后再决定是否安装。</p>
             <a
               className="button button-dark"
               href={PLUGIN_MARKET_URL}
@@ -279,24 +205,14 @@ export default function Home() {
             <StepHeading
               number="05"
               icon={<SlidersHorizontal size={22} aria-hidden="true" />}
-              title="先用起来，再慢慢微调"
-              description="现在基础流程已经完成。先确认日常访问稳定，再根据自己的习惯调整分组、插件和策略。"
+              title="开始使用与微调"
             />
 
             <div className="final-advice">
-              <strong>给新手最重要的一条建议</strong>
               <p>
-                不要一开始就堆很多插件，也不要频繁大改配置。每次只改一件事，确认稳定后再继续。
+                每次只改一项配置，确认稳定后再继续。
               </p>
             </div>
-          </div>
-
-          <div className="finish-status">
-            <span className="finish-ring" aria-hidden="true">
-              <Check size={32} />
-            </span>
-            <h3>Loon 已准备就绪</h3>
-            <p>基础设置、节点和插件都已就位，可以开始日常使用。</p>
           </div>
         </div>
       </section>
@@ -347,7 +263,8 @@ export default function Home() {
                 src="/loon-config-diagram.png"
                 width={4953}
                 height={8368}
-                sizes="96vw"
+                sizes="(max-width: 640px) 1100px, 1100px"
+                unoptimized
                 alt="Loon 设置页面的完整参考图"
               />
             </div>
@@ -362,12 +279,10 @@ function StepHeading({
   number,
   icon,
   title,
-  description,
 }: {
   number: string;
   icon: React.ReactNode;
   title: string;
-  description: string;
 }) {
   return (
     <div className="step-heading">
@@ -376,7 +291,6 @@ function StepHeading({
         STEP {number}
       </div>
       <h2>{title}</h2>
-      <p>{description}</p>
     </div>
   );
 }

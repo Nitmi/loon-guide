@@ -38,7 +38,9 @@ test("server-renders the complete Loon beginner guide", async () => {
   assert.match(html, /照图完成必要设置/);
   assert.match(html, /导入机场节点/);
   assert.match(html, /hub\.kelee\.one/);
-  assert.match(html, /先用起来，再慢慢微调/);
+  assert.match(html, /开始使用与微调/);
+  assert.doesNotMatch(html, /先看完整路线|你的上手路线|开始前：/);
+  assert.doesNotMatch(html, /不用先搞懂所有名词|先用维护好的基础配置搭好框架/);
   assert.match(html, /http:\/\/localhost(?::3000)?\/og\.png/);
   assert.doesNotMatch(html, /type="checkbox"|教程进度|\/5 已完成/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/);
